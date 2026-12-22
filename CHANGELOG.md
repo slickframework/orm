@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [v3.0.0] - 2026-12-22
+### Added
+- `autoFlush` setting, in `config/modules/orm.php`, to save the changes after each HTTP request
+
+### Changed
+- **The changes are no longer saved after each HTTP request by default.** To keep the previous
+  behavior, add `'autoFlush' => true` to `config/modules/orm.php`. Otherwise, your code must call
+  `EntityManagerInterface::flush()`.
+- Uses PHP's native lazy objects on PHP 8.4 or later
+
+### Fixed
+- "Symfony LazyGhost is not available" when `symfony/var-exporter` 8 is installed
+
 ## [v2.3.0] - 2025-03-15
 ### Adds
 - Possibility to add a regular expression to filter out existing schema tables.
@@ -48,7 +61,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Completely remake for Slick v1.2.0.
 - First released stand alone ORM package for Slick framework.
 
-[Unreleased]: https://github.com/slickframework/orm/compare/v2.3.0...HEAD
+[Unreleased]: https://github.com/slickframework/orm/compare/v3.0.0...HEAD
+[v3.0.0]: https://github.com/slickframework/orm/compare/v2.3.0...v3.0.0
 [v2.3.0]: https://github.com/slickframework/orm/compare/v2.2.0...v2.3.0
 [v2.2.0]: https://github.com/slickframework/orm/compare/v2.1.0...v2.2.0
 [v2.1.0]: https://github.com/slickframework/orm/compare/v2.0.3...v2.1.0
