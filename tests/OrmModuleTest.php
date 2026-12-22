@@ -19,6 +19,7 @@ use Prophecy\PhpUnit\ProphecyTrait;
 use Slick\Configuration\ConfigurationInterface;
 use Slick\Di\Container;
 use Slick\Di\ContainerInterface;
+use Slick\Orm\Infrastructure\Http\EntityManagerFlushMiddleware;
 use Slick\Orm\Infrastructure\Persistence\EntityManagerCollection;
 use Slick\Orm\Infrastructure\Persistence\EntityManagerFactory;
 use Slick\Orm\OrmModule;
@@ -112,10 +113,34 @@ class OrmModuleTest extends TestCase
     }
 
     #[Test]
-    public function hasAMiddleware(): void
+    public function doesNotFlushAfterRequestsByDefault(): void
     {
         $module = new OrmModule();
-        $middlewares = $module->middlewareHandlers();
-        $this->assertIsArray($middlewares);
+        $settings = $module->settings($this->prophesize(Dotenv::class)->reveal());
+
+        $this->assertFalse($settings['autoFlush']);
+        $this->assertSame([], $module->middlewareHandlers());
+    }
+
+    #[Test]
+    public function flushesAfterRequestsWhenConfigured(): void
+    {
+        $original = OrmModule::$ormCnfFile;
+        $file = (string) tempnam(sys_get_temp_dir(), 'orm');
+        file_put_contents($file, "<?php return ['autoFlush' => true];");
+        OrmModule::$ormCnfFile = $file;
+
+        try {
+            $module = new OrmModule();
+            $settings = $module->settings($this->prophesize(Dotenv::class)->reveal());
+            $middlewares = $module->middlewareHandlers();
+        } finally {
+            OrmModule::$ormCnfFile = $original;
+            unlink($file);
+        }
+
+        $this->assertTrue($settings['autoFlush']);
+        $this->assertCount(1, $middlewares);
+        $this->assertSame(EntityManagerFlushMiddleware::class, $middlewares[0]->handler());
     }
 }

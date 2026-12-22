@@ -3,7 +3,7 @@
   "description": "Slick ORM is a module that provides ORM support to a Slick application using doctrine/orm.",
   "minimum-stability": "dev",
   "license": "MIT",
-  "version": "v2.3.0",
+  "version": "v3.0.0",
   "keywords": [
     "slick",
     "ORM",
@@ -36,19 +36,19 @@
   },
   "require-dev": {
     "monolog/monolog": "^3.0@dev",
-    "phpmd/phpmd": "dev-master",
+    "phpmd/phpmd": "^3.0",
     "phpspec/prophecy": "^1.0@dev",
     "phpspec/prophecy-phpunit": "^2.0@dev",
-    "phpstan/phpstan": "2.0.x-dev",
+    "phpstan/phpstan": "^2.0",
     "phpunit/phpunit": "^11.3@dev",
     "slick/webstack": "2.x-dev",
-    "squizlabs/php_codesniffer": "4.0.x-dev",
-    "symfony/cache": "7.2.x-dev"
+    "squizlabs/php_codesniffer": "^4.0",
+    "symfony/cache": "^7.2 || ^8.0"
   },
   "extra": {
     "branch-alias": {
-      "dev-master": "2.2-dev",
-      "dev-develop": "2.x-dev"
+      "dev-master": "3.0-dev",
+      "dev-develop": "3.x-dev"
     }
   },
   "scripts": {

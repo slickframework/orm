@@ -61,15 +61,15 @@ final class OrmModule extends AbstractModule implements ConsoleModuleInterface, 
      */
     public function settings(Dotenv $dotenv): array
     {
-        $settingsFile = APP_ROOT .'/config/modules/orm.php';
         $defaultSettings = [
+            'autoFlush' => false,
             'databases' => [
                 'default' => [
                     'url' => 'pdo-sqlite:///:memory:'
                 ]
             ]
         ];
-        return importSettingsFile($settingsFile, $defaultSettings);
+        return importSettingsFile(self::$ormCnfFile, $defaultSettings);
     }
 
     public function services(): array
@@ -91,10 +91,18 @@ final class OrmModule extends AbstractModule implements ConsoleModuleInterface, 
     /**
      * Retrieve the middleware handlers for the application.
      *
+     * The middleware that saves the changes after each HTTP request is there only when the
+     * `autoFlush` setting, in `config/modules/orm.php`, is true.
+     *
      * @return array<MiddlewareHandlerInterface> The middleware handlers.
      */
     public function middlewareHandlers(): array
     {
+        $settings = importSettingsFile(self::$ormCnfFile, ['autoFlush' => false]);
+        if ($settings['autoFlush'] !== true) {
+            return [];
+        }
+
         return [
             new MiddlewareHandler(
                 'orm-flush',

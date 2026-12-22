@@ -86,6 +86,11 @@ final readonly class EntityManagerFactory
         $config = new Configuration();
         $config->setMetadataDriverImpl($this->driver($managerSettings, $appRoot));
 
+        // lazy objects: Doctrine's own proxies do not work with symfony/var-exporter 8 and are deprecated
+        if (PHP_VERSION_ID >= 80400 && method_exists($config, 'enableNativeLazyObjects')) {
+            $config->enableNativeLazyObjects(true);
+        }
+
         // proxies
         $config->setProxyDir($this->fixPath($managerSettings->proxiesDir(), $appRoot));
         $config->setProxyNamespace($managerSettings->proxiesNamespace());
