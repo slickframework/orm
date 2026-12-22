@@ -18,7 +18,10 @@ use Psr\Http\Server\RequestHandlerInterface;
 use Slick\Orm\Infrastructure\Persistence\EntityManagerCollection;
 
 /**
- * OrmMiddleware
+ * EntityManagerFlushMiddleware
+ *
+ * Saves the changes of every entity manager after each request. Only used when the
+ * `autoFlush` setting is true.
  *
  * @package Slick\Orm\Infrastructure\Http
  */

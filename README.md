@@ -22,6 +22,27 @@ $ composer require slick/orm
 ```
 
 ## Usage
+
+### Saving changes
+
+The module does not save anything by itself: call `EntityManagerInterface::flush()` where your
+application ends a unit of work.
+
+To save the changes of every entity manager after each HTTP request, turn on `autoFlush` in
+`config/modules/orm.php`:
+
+``` php
+return [
+    "autoFlush" => true,
+    "databases" => [
+        // ...
+    ]
+];
+```
+
+Before version 3.0.0 this was always on.
+
+### Documentation
 Please read `slick/orm` documentation at [https://www.slick-framework.com/modules/orm.html](https://www.slick-framework.com/modules/orm.html)
 
 ## Testing

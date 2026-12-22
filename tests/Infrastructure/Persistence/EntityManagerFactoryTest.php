@@ -10,6 +10,7 @@ namespace Tests\Slick\Orm\Infrastructure\Persistence;
 
 use Doctrine\DBAL\Logging\Middleware;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\RequiresPhp;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Prophecy\PhpUnit\ProphecyTrait;
@@ -43,6 +44,17 @@ class EntityManagerFactoryTest extends TestCase
             EntityManagerInterface::class,
             $factory->createManager(new ManagerSettings(), __DIR__)
         );
+    }
+
+    #[Test]
+    #[RequiresPhp('>= 8.4')]
+    public function usesNativeLazyObjects(): void
+    {
+        $container = $this->prophesize(ContainerInterface::class)->reveal();
+        $factory = new EntityManagerFactory($container);
+        $entityManager = $factory->createManager(new ManagerSettings(), __DIR__);
+
+        $this->assertTrue($entityManager->getConfiguration()->isNativeLazyObjectsEnabled());
     }
 
     #[Test]
