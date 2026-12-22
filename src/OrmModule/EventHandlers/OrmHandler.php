@@ -13,7 +13,6 @@ namespace Slick\Orm\OrmModule\EventHandlers;
 
 use Slick\Orm\OrmModule;
 use Slick\Orm\OrmModule\ModuleEventHandler;
-use function PHPUnit\Framework\stringContains;
 
 /**
  * OrmHandler
@@ -33,6 +32,9 @@ final class OrmHandler implements ModuleEventHandler
  use Slick\Orm\Infrastructure\Persistence\ManagerSettings;
 
 return [
+    // Saves the changes of every entity manager after each HTTP request.
+    // When false, your code calls EntityManagerInterface::flush().
+    "autoFlush" => false,
     "databases" => [
         "default" => [
             "url" => isset(\$_ENV["DATABASE_URL"]) ? \$_ENV["DATABASE_URL"] : 'pdo-sqlite:///data/database.sqlite',
